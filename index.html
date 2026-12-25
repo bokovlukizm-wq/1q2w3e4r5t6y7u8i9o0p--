@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>30 дней к подтягиванию без турника</title>
+<meta name="claude:search" content="30-дневная домашняя программа подготовки к подтягиваниям без турника. Можно открывать тренировки по дням, смотреть технику упражнений и отмечать выполненное.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2f6;--card:#fff;--ink:#14213d;--mute:#53607a;--acc:#1d4ed8;--on:#fff;--line:#c9d3e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1727;--card:#19243a;--ink:#e8eefb;--mute:#a3b0c9;--acc:#8ab0ff;--on:#0f1727;--line:#31405e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1727;--card:#19243a;--ink:#e8eefb;--mute:#a3b0c9;--acc:#8ab0ff;--on:#0f1727;--line:#31405e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;line-height:1.2;margin:0 0 12px}
+h1{font-size:1.6rem}h2{font-size:1.1rem;margin-top:28px}
+p{color:var(--mute);margin:0 0 12px}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+button{font:600 1rem "Golos Text",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;cursor:pointer}
+button.done{background:var(--acc);color:var(--on)}
+button[aria-current]{outline:3px solid var(--acc);outline-offset:1px}
+section.day,details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0}
+li{margin-bottom:8px}ul{padding-left:20px}
+#mark{width:100%}
+</style>
+</head>
+<body>
+<main>
+<h1>30 дней к подтягиванию без турника</h1>
+<p>Возвращаем тягу после 8 месяцев перерыва: для гиревика с 5-летним стажем, с резинкой 25 кг. На схемах бледная фигура — старт, яркая — финиш. Чтобы проверить само подтягивание, в конце понадобится турник.</p>
+<p id="progress"></p>
+<div id="grid"></div>
+<section class="day" id="day" aria-live="polite"></section>
+<h2>Техника</h2>
+<div id="ex"></div>
+<h2>Правила</h2>
+<ul>
+<li>Разминка 5 минут: круги плечами и руками, наклоны, 10 приседаний.</li>
+<li>Первую неделю не гонитесь за прежними объёмами, даже если легко: связки и ладони отвыкли.</li>
+<li>Перед каждой тренировкой проверьте резинку на надрывы. Если есть гиря, добавьте в дни B тягу одной рукой в наклоне, 4 × 10.</li>
+<li>Отдых между подходами 60–90 секунд. Оставляйте в запасе 1–2 повтора.</li>
+<li>Стол должен быть тяжёлым и устойчивым, не стеклянным и не складным. Сначала проверьте его, плавно повиснув с ногами на полу. Если он качается или наклоняется, делайте тягу в проёме.</li>
+<li>При острой боли в плече, локте или спине остановитесь. Если боль не проходит, покажитесь врачу.</li>
+</ul>
+</main>
+<script>
+// [название, техника, опора/резинка, старт, финиш, голова старт, голова финиш]
+const EX={
+pull:["Тяга резинки сверху","Узел резинки закиньте за верх двери и закройте её (дверь открывается от вас, лучше на замок). Встаньте на колени и тяните локти вниз к рёбрам.","M105 4V74","M40 74H55L58 54L55 30L78 20L100 8","M40 74H55L58 54L55 30L68 43L70 26",[52,21],[52,21]],
+row:["Тяга резинки сидя","Сядьте с прямыми ногами, резинку заведите за стопы. Тяните к животу, сводя лопатки. Спина прямая.","M100 60V74","M100 70L68 72L40 70L42 40L65 50L85 58","M100 70L68 72L40 70L42 40L28 56L52 55",[43,31],[43,31]],
+straight:["Пуловер прямыми руками","Резинка сверху на двери. Слегка наклонитесь и прямыми руками ведите её вниз к бёдрам.","M105 4V74","M40 74L44 52L42 30L68 18L92 8","M40 74L44 52L42 30L52 48L60 62",[40,21],[40,21]],
+table:["Тяга под столом","Тело прямое, тяните грудь к краю тяжёлого устойчивого стола. Легче: согните колени.","M10 30H55M14 30V74","M105 72L65 66L35 60L34 45L33 31","M105 72L65 55L35 40L48 46L33 31",[25,59],[25,38]],
+apart:["Разведение резинки","Стоя, прямые руки перед грудью. Разведите их в стороны, сводя лопатки. Вид спереди.","","M48 74L60 52L72 74M60 52V28L52 34L46 30M60 28L68 34L74 30","M48 74L60 52L72 74M60 52V28L40 30L22 30M60 28L80 30L98 30",[60,18],[60,18]],
+curl:["Сгибание с резинкой","Встаньте на резинку и сгибайте руки. Локти прижаты к корпусу.","M45 74H80","M55 74L58 50L57 25L58 40L66 56","M55 74L58 50L57 25L58 42L72 32",[57,15],[57,15]],
+hollow:["Лодочка","Поясница прижата к полу. Приподнимите лопатки и прямые ноги.","","M105 71H60L38 71L22 71L8 71","M105 58L60 71L38 62L22 55L8 50",[31,66],[31,55]],
+push:["Отжимания","Тело прямое, локти под углом около 45° к корпусу.","","M105 72L65 56L35 44L34 58L33 72","M105 72L65 66L35 62L48 62L33 72",[26,40],[26,59]]};
+function fig(k){const e=EX[k],p=(d,x)=>"<path d='"+d+"' "+x+"/>",h=(c,x)=>"<circle cx='"+c[0]+"' cy='"+c[1]+"' r='7' "+x+"/>";
+ const grip=d=>d.match(/[0-9]+ [0-9]+$/);
+ let band="";
+ if(k==="pull"||k==="straight")band="M105 6L"+e[4].split("L").pop();
+ if(k==="row")band="M100 70L52 55";
+ if(k==="curl")band="M55 74L72 32";
+ if(k==="apart")band="M22 30H98";
+ return "<svg viewBox='0 0 120 80' role='img' aria-label='"+e[0]+": старт и финиш' style='width:100%;max-width:320px;display:block' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>"+p("M4 76H116","opacity='.3'")+p(e[2],"opacity='.5'")+"<g opacity='.3'>"+p(e[3],"")+h(e[5],"")+"</g>"+p(e[4],"")+h(e[6],"")+p(band,"style='stroke:var(--acc)'")+"</svg>"}
+const PLAN={
+A:["Широчайшие",["pull","table","hollow"]],
+B:["Горизонтальная тяга",["row","straight","curl","push"]],
+C:["Всё тело",["table","pull","apart","hollow"]]};
+const WEEK=["A","B",0,"A","B","C",0];
+const REPS=[[3,10,20],[4,12,30],[5,10,35],[5,12,40]];
+const TIME=["hollow"];
+let done=[],cur=1;
+try{done=JSON.parse(localStorage.getItem("pull30"))||[]}catch(e){}
+while(cur<30&&done.includes(cur))cur++;
+const $=id=>document.getElementById(id);
+function render(){
+ $("progress").textContent="Выполнено дней: "+done.length+" из 30";
+ $("grid").innerHTML="";
+ for(let d=1;d<=30;d++){
+  const b=document.createElement("button");b.textContent=d;
+  if(done.includes(d))b.className="done";
+  if(d===cur)b.setAttribute("aria-current","true");
+  b.onclick=()=>{cur=d;render()};$("grid").append(b);
+ }
+ const w=Math.min(3,Math.floor((cur-1)/7));
+ const t=cur===30?"T":cur===29?0:WEEK[(cur-1)%7];
+ let h="<h2 style='margin-top:0'>День "+cur+". ";
+ if(t==="T")h+="Проверка</h2><p>После разминки сделайте максимум тяг под столом (или в проёме) с чистой техникой и запишите результат. Затем попробуйте подтянуться на уличном турнике. Ориентир готовности: 12–15 тяг под столом с прямым телом, но он не гарантирует подтягивание.</p>";
+ else if(!t)h+="Отдых</h2><p>Прогулка и лёгкая растяжка. Мышцы растут во время восстановления.</p>";
+ else{const [s,r,sec]=REPS[w];
+  h+=PLAN[t][0]+"</h2><ul>"+PLAN[t][1].map(k=>"<li><b>"+EX[k][0]+"</b>: "+s+" × "+(TIME.includes(k)?sec+" с":r+" повторов")+fig(k)+"</li>").join("")+"</ul>";
+  if(w>1)h+="<p>В тягах опускайтесь медленно, 3–4 секунды.</p>";
+  if(cur===1)h+="<p>Запишите, сколько тяг под столом получается за один подход.</p>";
+ }
+ h+="<button id='mark' class='"+(done.includes(cur)?"done":"")+"'>"+(done.includes(cur)?"Выполнено. Снять отметку":"Отметить выполненным")+"</button>";
+ $("day").innerHTML=h;
+ $("mark").onclick=()=>{done=done.includes(cur)?done.filter(x=>x!==cur):[...done,cur];try{localStorage.setItem("pull30",JSON.stringify(done))}catch(e){}render()};
+}
+$("ex").innerHTML=Object.keys(EX).map(k=>"<details><summary>"+EX[k][0]+"</summary>"+fig(k)+"<p>"+EX[k][1]+"</p></details>").join("");
+render();
+</script>
+</body>
+</html>
